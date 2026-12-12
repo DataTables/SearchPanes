@@ -172,14 +172,6 @@ export default class SearchPanes {
 			return;
 		}
 
-		// When the panes update, we check it the clear buttons needs to be
-		// updated
-		Dom.s(document).on('draw.dt', e => {
-			if (this.dom.container.find(e.target).length) {
-				this._updateFilterCount();
-			}
-		});
-
 		this._getState();
 
 		if (this.s.dt.page.info().serverSide) {
@@ -910,6 +902,16 @@ export default class SearchPanes {
 		this.dom.panes.empty();
 		var hostSettings = this.s.dt.settings()[0];
 
+		// When the panes update, we check it the clear buttons needs to be
+		// updated
+		let documentDraw = (e: Event) => {
+			if (this.dom.container.find(e.target as HTMLElement).length) {
+				this._updateFilterCount();
+			}
+		};
+
+		Dom.s(document).on('draw.dt', documentDraw);
+
 		for (let pane of this.s.panes) {
 			pane.rebuildPane(
 				Object.keys(this.s.serverData).length > 0
@@ -951,10 +953,9 @@ export default class SearchPanes {
 			this.s.paging = false;
 		});
 
-		Dom.w.on(
-			'resize.dtsps',
-			util.throttle(() => this.resizePanes())
-		);
+		let windowResize = util.throttle(() => this.resizePanes());
+
+		Dom.w.on('resize.dtsps', windowResize);
 
 		// Whenever a state save occurs store the selection list in the state
 		// object
@@ -1161,6 +1162,8 @@ export default class SearchPanes {
 			}
 
 			table.off('.dtsps');
+			Dom.s(document).off('draw.dt', documentDraw);
+			Dom.w.off('resize.dtsps', windowResize);
 			this.dom.showAll.off('.dtsps');
 			this.dom.clearAll.off('.dtsps');
 			this.dom.collapseAll.off('.dtsps');
