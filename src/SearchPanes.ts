@@ -24,6 +24,7 @@ export default class SearchPanes {
 
 	public static classes = {
 		clear: 'dtsp-clear',
+		collapseGroup: '',
 		clearAll: 'dtsp-clearAll',
 		collapseAll: 'dtsp-collapseAll',
 		container: 'dtsp-searchPanes',
@@ -126,6 +127,7 @@ export default class SearchPanes {
 						this.c.i18n.collapseMessage
 					)
 				),
+			collapseGroup: Dom.c('div').classAdd(this.classes.collapseGroup),
 			container: Dom.c('div')
 				.classAdd(this.classes.panes)
 				.html(
@@ -552,19 +554,20 @@ export default class SearchPanes {
 		this.dom.titleRow
 			.classRemove(this.classes.hide)
 			.detach()
-			.append(this.dom.title);
+			.append(this.dom.title)
+			.append(this.dom.collapseGroup)
 
 		// If the clear button is permitted attach it
 		if (this.c.clear) {
 			this.dom.clearAll
-				.appendTo(this.dom.titleRow)
+				.appendTo(this.dom.collapseGroup)
 				.off('click.dtsps')
 				.on('click.dtsps', () => this.clearSelections());
 		}
 
 		if (this.c.collapse) {
-			this.dom.showAll.appendTo(this.dom.titleRow);
-			this.dom.collapseAll.appendTo(this.dom.titleRow);
+			this.dom.showAll.appendTo(this.dom.collapseGroup);
+			this.dom.collapseAll.appendTo(this.dom.collapseGroup);
 			this._setCollapseListener();
 		}
 

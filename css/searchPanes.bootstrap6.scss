@@ -1,0 +1,132 @@
+@use 'sass:color';
+@use 'common.scss';
+
+div.dtsp-panesContainer {
+	div.dtsp-searchPane {
+		div.dtsp-topRow {
+			margin: 0.5em 0;
+
+			div.dtsp-subRow2 {
+				margin-left: 0.5em;
+
+				div.btn-group {
+					button:not(:last-child) {
+						border-right: none;
+					}
+				}
+			}
+
+			button {
+				width: 35px;
+				line-height: 20px;
+
+				&.dtsp-searchIcon,
+				&.dtsp-nameButton,
+				&.dtsp-countButton {
+					padding: 0;
+				}
+			}
+
+			div.dtsp-subRow1 {
+				button {
+					border-right: none;
+					margin-right: 1px;
+				}
+
+				input {
+					padding-right: 3em;
+				}
+			}
+
+			span.dtsp-caret {
+				top: 3px;
+			}
+
+			button.dtsp-rotated {
+				transform: none;
+
+				span {
+					transform: rotate(180deg);
+					top: -2px;
+				}
+			}
+		}
+
+		div.dtsp-topRow.dtsp-bordered:hover {
+			button.disabled {
+				cursor: pointer !important;
+				pointer-events: none;
+			}
+
+			input.dtsp-paneInputButton {
+				pointer-events: none;
+			}
+		}
+
+		div.dt-container {
+			border: var(--bs-border-width) solid var(--bs-secondary-border);
+			border-radius: var(--bs-radius-5);
+
+			&:hover {
+				border: var(--bs-border-width) solid var(--bs-border-emphasized) !important;
+			}
+
+            div.dt-layout-table {
+                margin-block-start: 0;
+            }
+
+			div.dt-scroll-body {
+				background: var(--bs-table-bg) !important;
+				border-radius: var(--bs-radius-5);
+			}
+
+			div.dtsp-nameCont span.badge {
+				min-width: 30px;
+				line-height: 1.25em;
+				margin-top: 3.5px;
+                color: var(--bs-fg-body) !important;
+			}
+
+			// Overrides to make the table layout fit
+			> div.row.mt-2 {
+				margin: 0 !important;
+
+				> * {
+					padding: 0;
+				}
+			}
+		}
+	}
+
+	button.disabled {
+		cursor: not-allowed;
+	}
+}
+
+// Popover view
+div.dt-button-collection {
+	div.dtsp-panesContainer {
+		padding: 9px 1rem;
+	}
+}
+
+html[data-bs-theme='dark'] {
+	div.dtsp-topRow {
+		button.dtsp-searchIcon span {
+			filter: invert(1);
+		}
+
+		button.dtsp-nameButton span {
+			filter: invert(1);
+		}
+
+		button.dtsp-countButton span {
+			filter: invert(1);
+		}
+
+		input.dtsp-paneInputButton,
+		button {
+			color: inherit;
+		}
+	}
+}

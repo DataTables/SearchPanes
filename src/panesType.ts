@@ -16,6 +16,7 @@ export interface IClasses {
 	clear: string;
 	clearAll: string;
 	collapseAll: string;
+	collapseGroup: string;
 	container: string;
 	disabledButton: string;
 	emptyMessage: string;
@@ -71,6 +72,7 @@ export interface IConfig extends DeepPartial<IDefaults> {};
 export interface IDOM {
 	clearAll: Dom<HTMLElement>;
 	collapseAll: Dom<HTMLElement>;
+	collapseGroup: Dom<HTMLElement>;
 	container: Dom<HTMLElement>; // Container Method needs to return a Dom
 	emptyMessage: Dom<HTMLElement>;
 	panes: Dom<HTMLElement>;
