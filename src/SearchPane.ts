@@ -3,6 +3,7 @@ import DataTable, {
 	Api,
 	Context,
 	Dom,
+	Options,
 	StateLoad,
 	util
 } from 'datatables.net';
@@ -1179,6 +1180,7 @@ export default class SearchPane {
 
 		let langOpts = this.s.dt.settings()[0].language;
 		langOpts.url = '';
+		langOpts.ajax = '';
 
 		return {
 			data: [],
@@ -1702,26 +1704,25 @@ export default class SearchPane {
 
 		layout = { layout: cloned };
 
-		this.s.dtPane = new DataTable(
-			this.dom.dtP[0],
-			util.object.assignDeep(
-				this._getPaneConfig(),
-				this.c.dtOpts,
-				this.s.colOpts ? this.s.colOpts.dtOpts : {},
-				this.s.colOpts.options || !this.s.colExists
-					? {
-							createdRow(row: HTMLElement, data: any) {
-								Dom.s(row).classAdd(data.className);
-							}
-					  }
-					: undefined,
-				this.s.customPaneSettings !== null &&
-					this.s.customPaneSettings.dtOpts
-					? this.s.customPaneSettings.dtOpts
-					: {},
-				layout
-			)
-		);
+		let tableOptions = util.object.assignDeep(
+			this._getPaneConfig(),
+			this.c.dtOpts,
+			this.s.colOpts ? this.s.colOpts.dtOpts : {},
+			this.s.colOpts.options || !this.s.colExists
+				? {
+						createdRow(row: HTMLElement, data: any) {
+							Dom.s(row).classAdd(data.className);
+						}
+					}
+				: undefined,
+			this.s.customPaneSettings !== null &&
+				this.s.customPaneSettings.dtOpts
+				? this.s.customPaneSettings.dtOpts
+				: {},
+			layout
+		) as Options;
+
+		this.s.dtPane = new DataTable(this.dom.dtP[0], tableOptions);
 
 		this.dom.dtP.classAdd(this.classes.table);
 
